@@ -110,10 +110,6 @@
   function animateCounter(el) {
     var target = parseFloat(el.getAttribute("data-count"));
     if (!isFinite(target)) return;
-    if (reduceMotion) {
-      el.textContent = String(target);
-      return;
-    }
     var start = performance.now();
     var duration = 1400;
     function frame(now) {
@@ -133,7 +129,7 @@
           animateCounter(entry.target);
           counterObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.6 });
+      }, { threshold: 0.2 });
       counters.forEach(function (counter) { counterObserver.observe(counter); });
     } else {
       counters.forEach(animateCounter);
@@ -149,54 +145,48 @@
       "vLLM inference on Kubernetes",
       "voice-first interfaces"
     ];
-    if (reduceMotion) {
-      typeEl.textContent = roles[0];
-    } else {
-      var roleIndex = 0;
-      var charIndex = 0;
-      var deleting = false;
-      var typeTimer;
-      var type = function () {
-        var role = roles[roleIndex];
-        if (!deleting) {
-          charIndex += 1;
-          typeEl.textContent = role.slice(0, charIndex);
-          if (charIndex === role.length) {
-            deleting = true;
-            typeTimer = window.setTimeout(type, 1700);
-            return;
-          }
-          typeTimer = window.setTimeout(type, 58);
-        } else {
-          charIndex -= 1;
-          typeEl.textContent = role.slice(0, charIndex);
-          if (charIndex === 0) {
-            deleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            typeTimer = window.setTimeout(type, 380);
-            return;
-          }
-          typeTimer = window.setTimeout(type, 30);
+    var roleIndex = 0;
+    var charIndex = 0;
+    var deleting = false;
+    var typeTimer;
+    var type = function () {
+      var role = roles[roleIndex];
+      if (!deleting) {
+        charIndex += 1;
+        typeEl.textContent = role.slice(0, charIndex);
+        if (charIndex === role.length) {
+          deleting = true;
+          typeTimer = window.setTimeout(type, 1700);
+          return;
         }
-      };
-      typeTimer = window.setTimeout(type, 500);
-      window.addEventListener("pagehide", function () { window.clearTimeout(typeTimer); });
-    }
+        typeTimer = window.setTimeout(type, 58);
+      } else {
+        charIndex -= 1;
+        typeEl.textContent = role.slice(0, charIndex);
+        if (charIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+          typeTimer = window.setTimeout(type, 380);
+          return;
+        }
+        typeTimer = window.setTimeout(type, 30);
+      }
+    };
+    typeTimer = window.setTimeout(type, 400);
+    window.addEventListener("pagehide", function () { window.clearTimeout(typeTimer); });
   }
 
   var spotCards = document.querySelectorAll("[data-spot]");
-  if (finePointer) {
-    spotCards.forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
-        card.style.setProperty("--my", (event.clientY - rect.top) + "px");
-      });
+  spotCards.forEach(function (card) {
+    card.addEventListener("pointermove", function (event) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+      card.style.setProperty("--my", (event.clientY - rect.top) + "px");
     });
-  }
+  });
 
   var glow = document.querySelector(".cursor-glow");
-  if (glow && finePointer && !reduceMotion) {
+  if (glow) {
     var glowX = window.innerWidth / 2;
     var glowY = window.innerHeight / 2;
     var glowFrame = null;
@@ -216,7 +206,7 @@
   }
 
   var photoFrame = document.getElementById("photoFrame");
-  if (photoFrame && finePointer && !reduceMotion) {
+  if (photoFrame) {
     var visual = photoFrame.parentElement;
     visual.addEventListener("pointermove", function (event) {
       var rect = visual.getBoundingClientRect();
