@@ -1,0 +1,6 @@
+# Working documents & LaTeX
+*.pdf
+latex.txt
+*.bak
+.DS_Store
+Thumbs.db

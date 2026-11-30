@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seif Mahmoud — Résumé · AI Engineer</title>
+  <meta name="description" content="Résumé of Seif Mahmoud, AI engineer specializing in production-grade GenAI, RAG, agents, and LLM infrastructure.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/resume.css">
+</head>
+<body>
+  <div class="resume-toolbar">
+    <a class="toolbar-back" href="index.html">← Portfolio</a>
+    <div class="toolbar-actions">
+      <span>Use “Save as PDF” in the print dialog</span>
+      <button class="toolbar-btn" id="printBtn" type="button">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="paper">
+    <div class="accent" aria-hidden="true"></div>
+
+    <header class="r-header">
+      <div class="r-id">
+        <p class="r-kicker">AI Engineer</p>
+        <h1>Seif Mahmoud</h1>
+        <p class="r-tagline">Production-grade GenAI · RAG · Agents · LLM Infrastructure</p>
+        <p class="r-contact">
+          Cairo, Egypt
+          <span>·</span>
+          <a href="tel:+201283940982">+20 128 394 0982</a>
+          <span>·</span>
+          <a href="mailto:seifmahmoud7199@gmail.com">seifmahmoud7199@gmail.com</a>
+        </p>
+        <p class="r-contact">
+          <a href="https://www.linkedin.com/in/seif-mahmoud-107111374/">linkedin.com/in/seif-mahmoud</a>
+          <span>·</span>
+          <a href="https://github.com/SeifMahmoud63">github.com/SeifMahmoud63</a>
+          <span>·</span>
+          <a href="index.html">Portfolio</a>
+        </p>
+      </div>
+      <img class="r-photo" src="assets/seif-avatar.jpg" alt="Seif Mahmoud">
+    </header>
+
+    <section class="r-section">
+      <h2>Profile</h2>
+      <p>AI Engineer and final-year AI undergraduate building production-grade GenAI systems: advanced RAG, tool-using agents, LLM evaluation, voice, and Kubernetes-native inference. Deployed Arabic and English LLM applications with Docker, AWS EKS, and CI/CD, with monitoring, guardrails, and measurable quality. Three internships, plus NTI and DEPI scholarships.</p>
+    </section>
+
+    <section class="r-section">
+      <h2>Education</h2>
+      <div class="r-row">
+        <div>
+          <h3>Sadat Academy for Management Sciences</h3>
+          <p class="r-sub">B.Sc. Computer Science · Major: Artificial Intelligence</p>
+        </div>
+        <div class="r-meta">
+          <span>Oct 2023 — Jun 2027</span>
+          <span>CGPA 3.39 · Very good</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2>Experience</h2>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>Summer Internship</h3>
+            <p class="r-sub">Rimmit · El Sheikh Zayed, Egypt</p>
+          </div>
+          <div class="r-meta"><span>Jul 2026 — Sep 2026</span><span>On-site</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Built a customer-service RAG chatbot with hybrid search, parent chunking, short-term memory, and caching with PII/credit-card masking, plus a prompt-injection detection layer.</li>
+          <li>Developed FastAPI backend services on PostgreSQL, Redis, MinIO, and Celery with cron jobs, rate limiting, semaphores, model-provider fallback, and Alembic migrations.</li>
+          <li>Containerized with Docker and deployed on AWS EC2, RDS, and S3 behind an IP-whitelisted Nginx reverse proxy; built GitHub Actions CI/CD and monitored with Prometheus, Grafana, Langfuse, and CloudWatch.</li>
+        </ul>
+      </div>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>Summer Internship</h3>
+            <p class="r-sub">Commvault · New Cairo, Egypt</p>
+          </div>
+          <div class="r-meta"><span>Aug 2025 — Sep 2025</span><span>On-site</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Rotated across Technical Support and Customer Support, building foundations in IT, networking, and enterprise data protection.</li>
+          <li>Studied backup types, deduplication, and disaster recovery, alongside customer-success practice and professional development sessions.</li>
+        </ul>
+      </div>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>Summer Internship</h3>
+            <p class="r-sub">Agricultural Bank of Egypt · Dokki, Egypt</p>
+          </div>
+          <div class="r-meta"><span>Aug 2024 — Sep 2024</span><span>On-site</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Completed an Operations rotation with exposure to the bank's data center infrastructure.</li>
+          <li>Configured and registered Cisco phones on Call Manager, verified records via MAC addresses, and organized data with Active Directory.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2>Selected Projects</h2>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>CTO Watch — AI Engineering Leadership Platform</h3>
+            <p class="r-sub">FastAPI · LangGraph · MySQL · Deepgram · Celery · MLflow</p>
+          </div>
+          <div class="r-meta"><span>Agentic AI</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Built a ReAct agent with text-to-SQL (read-only SELECT guard), daily reports, email, and web search; added bilingual Arabic/English support and a real-time Deepgram voice agent with function calling.</li>
+          <li>Scored every GitHub PR with an AI summary and 1–10 JEV impact model, aggregating an impact-points leaderboard with tiers and SLA-breach Slack alerts.</li>
+          <li>Added an LLM-as-a-Judge grounding gate that raised faithfulness from 90% to 98% at 0% hallucination on a 122-question benchmark in MLflow (TTFT 2.9s → 4.35s with judge).</li>
+        </ul>
+      </div>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>DeliverGuard — Enterprise Agentic AI &amp; HITL Platform</h3>
+            <p class="r-sub">FastAPI · LangGraph · PostgreSQL · Redis · Nginx · Docker</p>
+          </div>
+          <div class="r-meta"><span>Human-in-the-loop</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Built a 5-node LangGraph state machine with an 8-turn sliding memory window and hybrid semantic extraction with schema validation to eliminate hallucinations.</li>
+          <li>Added defense-in-depth guardrails, Nginx rate limiting and IP whitelisting, dual STT engines, and a supervisor portal for one-click approvals and escalations.</li>
+          <li>Implemented a Celery/Redis async pipeline with 14-day auto-expiry and PostgreSQL audit logging, fully containerized with Docker Compose.</li>
+        </ul>
+      </div>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>Educational AI Assistant — Adaptive RAG</h3>
+            <p class="r-sub">LangChain · Qdrant · FastAPI · Telegram · Prometheus · Langfuse</p>
+          </div>
+          <div class="r-meta"><span>May 2026 — Sep 2026</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Built a production adaptive RAG platform for teacher-uploaded documents, cutting time-to-first-token from 35s to 2s with streaming.</li>
+          <li>Engineered hybrid search, reranking, and multi-query retrieval with evaluation-driven logic; added a two-level semantic cache and short/long-term memory.</li>
+          <li>Built PDF (vision + OCR) and audio (speech-to-text) ingestion, CI/CD, and Grafana/Prometheus/Langfuse monitoring with Telegram alerts.</li>
+        </ul>
+      </div>
+
+      <div class="r-item">
+        <div class="r-row">
+          <div>
+            <h3>RAG &amp; vLLM Inference on AWS EKS</h3>
+            <p class="r-sub">vLLM · Kubernetes · AWS EKS · ArgoCD · Qdrant · Prometheus</p>
+          </div>
+          <div class="r-meta"><span>Cloud inference</span></div>
+        </div>
+        <ul class="r-list">
+          <li>Deployed a vLLM inference server and FastAPI RAG app on EKS with S3 model loading, EBS-backed Qdrant, and PostgreSQL on RDS.</li>
+          <li>Scoped secrets with AWS Secrets Manager and IRSA; automated delivery with GitHub Actions, ECR, and ArgoCD GitOps auto-sync.</li>
+          <li>Monitored the cluster with Prometheus and Grafana.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2>Skills</h2>
+      <div class="r-skill-grid">
+        <div><span>Languages &amp; Data</span>Python, SQL, PostgreSQL, MySQL, Redis, Qdrant</div>
+        <div><span>GenAI</span>LLMs, Transformers, NLP, Deep Learning (RNN, LSTM, GRU), Prompt Engineering</div>
+        <div><span>RAG &amp; Agents</span>Hybrid Search, Reranking, Semantic Caching, Text-to-SQL, ReAct, HITL, Guardrails, LLM-as-a-Judge</div>
+        <div><span>LLM Serving</span>vLLM, PagedAttention, Continuous Batching, Tensor Parallelism, Prefix Caching, Quantization</div>
+        <div><span>Backend &amp; Infra</span>FastAPI, Celery, Alembic, Nginx, Docker, Kubernetes, MinIO</div>
+        <div><span>Cloud &amp; DevOps</span>AWS (EC2, EKS, ECR, RDS, S3, EBS, IAM/IRSA, Secrets Manager), GitHub Actions, ArgoCD</div>
+        <div><span>MLOps</span>MLflow, Prometheus, Grafana, Loki, Tempo, Langfuse, LangSmith, RAGAS, DeepEval</div>
+        <div><span>Tools</span>Git, GitHub, Hugging Face, Streamlit, Power BI, Pandas, Scikit-learn, TensorFlow</div>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2>Scholarships</h2>
+      <div class="r-item r-item-tight">
+        <div class="r-row">
+          <div><h3>National Telecommunication Institute (NTI) — Cloud</h3><p class="r-sub">Advanced technical track with Huawei</p></div>
+          <div class="r-meta"><span>Nov 2026 — Present · Giza</span></div>
+        </div>
+      </div>
+      <div class="r-item r-item-tight">
+        <div class="r-row">
+          <div><h3>National Telecommunication Institute (NTI) — AI</h3><p class="r-sub">Deep Learning &amp; NLP: RNN, LSTM, GRU, Transformers</p></div>
+          <div class="r-meta"><span>Jul 2025 — Aug 2025 · Giza</span></div>
+        </div>
+      </div>
+      <div class="r-item r-item-tight">
+        <div class="r-row">
+          <div><h3>Digital Egypt Pioneers Initiative (DEPI) — Data Science</h3><p class="r-sub">End-to-end data science and ML pipeline</p></div>
+          <div class="r-meta"><span>Oct 2024 — May 2025 · Hybrid</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2>Certification</h2>
+      <div class="r-row">
+        <div>
+          <h3>Huawei HCIA — Artificial Intelligence V4.0</h3>
+          <p class="r-sub">Credential ID ICT20250816000557</p>
+        </div>
+        <div class="r-meta"><span>Score 95% · Aug 2025</span></div>
+      </div>
+    </section>
+
+    <section class="r-section">
+      <h2>Languages</h2>
+      <p><strong>Arabic</strong> — Native <span class="r-sep">·</span> <strong>English</strong> — Very good (95%)</p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("printBtn").addEventListener("click", function () {
+      window.print();
+    });
+  </script>
+</body>
+</html>

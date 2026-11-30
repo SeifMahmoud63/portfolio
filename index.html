@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seif Mahmoud — AI Engineer · GenAI, RAG & Agents</title>
+  <meta name="description" content="Seif Mahmoud is an AI engineer building production-grade GenAI systems: advanced RAG, tool-using agents, voice, LLM evaluation, and Kubernetes-native inference.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Seif Mahmoud — AI Engineer">
+  <meta property="og:description" content="Production-grade GenAI: advanced RAG, tool-using agents, voice, evaluation, and vLLM on Kubernetes.">
+  <meta property="og:image" content="assets/seif-header-portrait.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.62-2.81 5.64-5.49 5.94.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .5Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21H18.4v-5.55c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.12 1.44-2.12 2.92V21H10V9Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 5.5h17v13h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m4 6.5 8 6 8-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5h2.7l1.4 4.1-2 1.4a14.6 14.6 0 0 0 6.3 6.3l1.4-2 4.1 1.4v2.7a2.6 2.6 0 0 1-2.8 2.6C10.3 19.4 4.6 13.7 4 6.3a2.6 2.6 0 0 1 2.6-2.8Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 18v2h16v-2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M9.5 4.2a3 3 0 0 0-3 3 3 3 0 0 0-1.8 5.4A3.2 3.2 0 0 0 6.6 18a3 3 0 0 0 5.4 1.7V4.9a3 3 0 0 0-2.5-.7ZM14.5 4.2a3 3 0 0 1 3 3 3 3 0 0 1 1.8 5.4 3.2 3.2 0 0 1-1.9 5.4 3 3 0 0 1-5.4 1.7"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M6.5 11.5c1.2.1 2.1.8 2.4 1.9M17.5 11.5c-1.2.1-2.1.8-2.4 1.9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6l-7-3Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 18.5a4.5 4.5 0 0 1-.7-8.9A6 6 0 0 1 17.8 11a3.8 3.8 0 0 1-.8 7.5H7Z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m5 7 5 5-5 5M13 17h6"/></symbol>
+</svg>
+
+<div class="bg-layer" aria-hidden="true"><canvas id="bg"></canvas></div>
+<div class="aurora" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner container">
+    <a class="brand" href="#top" aria-label="Seif Mahmoud — home">
+      <img class="brand-avatar" src="assets/seif-avatar.jpg" alt="Seif Mahmoud" width="34" height="34">
+      <span class="brand-copy"><strong>Seif Mahmoud</strong><small>AI Engineer</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a class="nav-social" href="https://github.com/SeifMahmoud63" target="_blank" rel="noopener" title="GitHub Profile">
+        <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+        <span>GitHub</span>
+      </a>
+      <a class="nav-social" href="https://www.linkedin.com/in/seif-mahmoud-107111374/" target="_blank" rel="noopener" title="LinkedIn Profile">
+        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+        <span>LinkedIn</span>
+      </a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle Light/Dark Theme">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+      </button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="status-dot"></span> Open to AI engineering roles <span class="sep">·</span> Cairo, Egypt</p>
+        <h1 class="reveal" data-delay="60">Engineering<br><span class="grad">dependable GenAI</span><br><span class="grad">&amp; Agentic systems.</span></h1>
+        <p class="hero-sub reveal" data-delay="120">Final-year AI undergraduate turning retrieval, agents, and voice into reliable products — with evaluation, guardrails, and observability from day one.</p>
+        <div class="type-line reveal" data-delay="180" aria-hidden="true">
+          <span class="prompt">&gt;</span>
+          <span id="typewriter"></span><span class="caret"></span>
+        </div>
+        <div class="hero-actions reveal" data-delay="240">
+          <a class="btn btn-primary" href="#work">View selected work <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-meta reveal" data-delay="300">
+          <a href="mailto:seifmahmoud7199@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> seifmahmoud7199@gmail.com</a>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <a href="tel:+201283940982"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> 012 8394 0982</a>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <a href="https://github.com/SeifMahmoud63" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg> GitHub</a>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <a href="https://www.linkedin.com/in/seif-mahmoud-107111374/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg> LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="200">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <figure class="photo-frame" id="photoFrame">
+          <img src="assets/seif-creativa.jpg" alt="Seif Mahmoud at Creativa" width="576" height="1024">
+          <figcaption class="photo-tag">
+            <span class="status-dot"></span>
+            <span><strong>Available</strong> for AI roles</span>
+          </figcaption>
+          <div class="photo-sheen" aria-hidden="true"></div>
+        </figure>
+        <div class="float-chip chip-a" aria-hidden="true">RAG</div>
+        <div class="float-chip chip-b" aria-hidden="true">LangGraph</div>
+        <div class="float-chip chip-c" aria-hidden="true">LangChain</div>
+        <div class="float-chip chip-d" aria-hidden="true"><strong>98%</strong> grounded</div>
+      </div>
+    </div>
+
+    <div class="container stats-wrap">
+      <div class="stats reveal" data-delay="360">
+        <div class="stat">
+          <div class="stat-value"><span data-count="4">0</span></div>
+          <div class="stat-label">featured AI systems</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span data-count="98">0</span><small>%</small></div>
+          <div class="stat-label">grounded answer faithfulness</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span data-count="2">0</span><small>s</small></div>
+          <div class="stat-label">best time-to-first-token</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span data-count="3">0</span></div>
+          <div class="stat-label">industry internships</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-label="Core technologies">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Python</span><i>·</i><span>FastAPI</span><i>·</i><span>LangGraph</span><i>·</i><span>LangChain</span><i>·</i><span>vLLM</span><i>·</i><span>Qdrant</span><i>·</i><span>PostgreSQL</span><i>·</i><span>Redis</span><i>·</i><span>Celery</span><i>·</i><span>Docker</span><i>·</i><span>Kubernetes</span><i>·</i><span>AWS EKS</span><i>·</i><span>ArgoCD</span><i>·</i><span>Prometheus</span><i>·</i><span>Grafana</span><i>·</i><span>Langfuse</span><i>·</i><span>MLflow</span><i>·</i><span>RAGAS</span><i>·</i>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>Python</span><i>·</i><span>FastAPI</span><i>·</i><span>LangGraph</span><i>·</i><span>LangChain</span><i>·</i><span>vLLM</span><i>·</i><span>Qdrant</span><i>·</i><span>PostgreSQL</span><i>·</i><span>Redis</span><i>·</i><span>Celery</span><i>·</i><span>Docker</span><i>·</i><span>Kubernetes</span><i>·</i><span>AWS EKS</span><i>·</i><span>ArgoCD</span><i>·</i><span>Prometheus</span><i>·</i><span>Grafana</span><i>·</i><span>Langfuse</span><i>·</i><span>MLflow</span><i>·</i><span>RAGAS</span><i>·</i>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="about-copy">
+        <p class="eyebrow reveal">01 — About</p>
+        <h2 class="reveal" data-delay="60">Engineer's rigor.<br><span class="grad">Researcher's curiosity.</span></h2>
+        <p class="lead reveal" data-delay="120">I'm Seif, a final-year Computer Science (AI) student and an AI engineer who likes the hard part: making generative systems dependable.</p>
+        <p class="reveal" data-delay="160">My work sits where retrieval, agentic orchestration, and infrastructure meet. I've built customer-service RAG, adaptive learning assistants, engineering-management agents, voice interfaces, and a vLLM inference stack on AWS EKS — each shipped with Docker, CI/CD, and monitoring rather than left as a notebook.</p>
+        <p class="reveal" data-delay="200">I optimize for measurable outcomes: cutting time-to-first-token from <strong>35s to 2s</strong>, lifting grounding faithfulness from <strong>90% to 98%</strong>, and eliminating hallucinations on a 122-question benchmark. Arabic and English, from Cairo.</p>
+        <ul class="principles reveal" data-delay="240">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Safety by default</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> Measure everything</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg> Ship to production</li>
+        </ul>
+      </div>
+
+      <div class="about-visual">
+        <div class="about-highlights reveal" data-delay="120">
+          <div class="highlight-card">
+            <div class="highlight-header">
+              <span class="highlight-badge"><svg class="icon" aria-hidden="true"><use href="#i-brain"></use></svg> Engineering Focus</span>
+              <span class="status-dot"></span>
+            </div>
+            <h3 class="highlight-title">Production-Grade GenAI Specializations</h3>
+            <div class="highlight-grid">
+              <div class="highlight-item">
+                <div class="item-head"><svg class="icon"><use href="#i-layers"></use></svg> <strong>Advanced RAG Systems</strong></div>
+                <p>Hybrid search (Dense + BM25), parent document chunking, multi-query routing, Cohere/FlashRank reranking, and 2-level semantic caching.</p>
+              </div>
+              <div class="highlight-item">
+                <div class="item-head"><svg class="icon"><use href="#i-shield"></use></svg> <strong>Autonomous & HITL Agents</strong></div>
+                <p>LangGraph cyclical multi-agent graphs, ReAct tools with SQL safety guards, sliding memory windows, and supervisor approval portals.</p>
+              </div>
+              <div class="highlight-item">
+                <div class="item-head"><svg class="icon"><use href="#i-cloud"></use></svg> <strong>Cloud Inference & Serving</strong></div>
+                <p>vLLM engine with PagedAttention and continuous batching, deployed on AWS EKS with EBS-backed Qdrant and S3 model sync.</p>
+              </div>
+              <div class="highlight-item">
+                <div class="item-head"><svg class="icon"><use href="#i-chart"></use></svg> <strong>Observability & Guardrails</strong></div>
+                <p>LLM-as-a-Judge evaluation gates, prompt injection defense, MLflow benchmark tracking, Prometheus, Grafana, and Langfuse tracing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">02 — Selected work</p>
+          <h2 class="reveal" data-delay="60">Systems that ship,<br><span class="grad">not just demos.</span></h2>
+        </div>
+        <p class="section-lead reveal" data-delay="120">Four production-minded builds across agentic AI, retrieval, voice, and Kubernetes-native inference. Each is measured, containerized, and monitored.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card reveal" data-spot data-delay="40">
+          <div class="project-top">
+            <span class="project-index">01</span>
+            <span class="project-kind">Agentic AI</span>
+          </div>
+          <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-brain"></use></svg></div>
+          <h3>CTO Watch</h3>
+          <p class="project-sub">AI engineering leadership platform</p>
+          <p class="project-desc">A command center for engineering managers: a ReAct agent over text-to-SQL, reports, email, and web search; GitHub PR impact scoring via the JEV model; and a Deepgram voice agent querying live data.</p>
+          <ul class="metrics">
+            <li><strong>98%</strong><span>faithfulness</span></li>
+            <li><strong>0%</strong><span>hallucination</span></li>
+            <li><strong>122</strong><span>question eval</span></li>
+          </ul>
+          <ul class="tags">
+            <li>FastAPI</li><li>LangGraph</li><li>MySQL</li><li>Deepgram</li><li>Celery</li><li>MLflow</li>
+          </ul>
+          <a class="project-link" href="https://github.com/SeifMahmoud63/CTO-Copilot" target="_blank" rel="noopener">View repository <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></a>
+        </article>
+
+        <article class="project-card reveal" data-spot data-delay="100">
+          <div class="project-top">
+            <span class="project-index">02</span>
+            <span class="project-kind">Human-in-the-loop</span>
+          </div>
+          <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+          <h3>DeliverGuard</h3>
+          <p class="project-sub">Agentic customer incident platform</p>
+          <p class="project-desc">Incident triage with a 5-node LangGraph state machine, sliding 8-turn memory, and hybrid semantic extraction with schema validation. A supervisor portal enables one-click approvals, with dual STT engines and a full audit trail.</p>
+          <ul class="metrics">
+            <li><strong>5</strong><span>node state machine</span></li>
+            <li><strong>8</strong><span>turn memory</span></li>
+            <li><strong>14d</strong><span>audit expiry</span></li>
+          </ul>
+          <ul class="tags">
+            <li>LangGraph</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Nginx</li><li>Docker</li>
+          </ul>
+          <a class="project-link" href="https://github.com/SeifMahmoud63/DeliverGuard-Agentic-HITL" target="_blank" rel="noopener">View repository <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></a>
+        </article>
+
+        <article class="project-card reveal" data-spot data-delay="40">
+          <div class="project-top">
+            <span class="project-index">03</span>
+            <span class="project-kind">Adaptive RAG</span>
+          </div>
+          <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></div>
+          <h3>Educational AI Assistant</h3>
+          <p class="project-sub">Retrieval platform for teacher-uploaded content</p>
+          <p class="project-desc">Students query course documents through hybrid search, reranking, and multi-query retrieval with evaluation-driven logic. A two-level semantic cache and long-term memory cut both latency and LLM cost, with PDF and audio ingestion.</p>
+          <ul class="metrics">
+            <li><strong>35s → 2s</strong><span>TTFT</span></li>
+            <li><strong>2×</strong><span>semantic cache</span></li>
+            <li><strong>2</strong><span>ingestion modes</span></li>
+          </ul>
+          <ul class="tags">
+            <li>LangChain</li><li>Qdrant</li><li>FastAPI</li><li>Telegram</li><li>Prometheus</li><li>Langfuse</li>
+          </ul>
+          <a class="project-link" href="https://github.com/SeifMahmoud63/Agentic_RAG_with_Telegram_bot" target="_blank" rel="noopener">View repository <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></a>
+        </article>
+
+        <article class="project-card reveal" data-spot data-delay="100">
+          <div class="project-top">
+            <span class="project-index">04</span>
+            <span class="project-kind">Cloud inference</span>
+          </div>
+          <div class="project-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg></div>
+          <h3>vLLM on AWS EKS</h3>
+          <p class="project-sub">GitOps-delivered inference stack</p>
+          <p class="project-desc">A vLLM inference server and FastAPI RAG app on EKS, loading models from S3 with EBS-backed Qdrant and RDS Postgres. Secrets are scoped through IRSA, and delivery is fully automated with Actions, ECR, and ArgoCD auto-sync.</p>
+          <ul class="metrics">
+            <li><strong>Paged</strong><span>attention</span></li>
+            <li><strong>IRSA</strong><span>scoped secrets</span></li>
+            <li><strong>GitOps</strong><span>auto-sync</span></li>
+          </ul>
+          <ul class="tags">
+            <li>vLLM</li><li>Kubernetes</li><li>AWS EKS</li><li>ArgoCD</li><li>Qdrant</li><li>Prometheus</li>
+          </ul>
+          <a class="project-link" href="https://github.com/SeifMahmoud63/vllm-gitops" target="_blank" rel="noopener">View repository <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></a>
+        </article>
+      </div>
+
+      </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">03 — Experience</p>
+          <h2 class="reveal" data-delay="60">In the room where<br><span class="grad">it gets built.</span></h2>
+        </div>
+        <p class="section-lead reveal" data-delay="120">Three internships across AI product engineering, enterprise data protection, and banking IT — from shipping services to understanding the systems underneath them.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-date"><span>Jul — Sep 2026</span><small>On-site · El Sheikh Zayed</small></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-body">
+            <div class="timeline-role"><h3>Summer Internship</h3><span class="company">Rimmit</span></div>
+            <p>Built a customer-service RAG chatbot with hybrid search, parent chunking, short-term memory, and caching — with PII/credit-card masking and a prompt-injection detection layer.</p>
+            <p>Shipped FastAPI services on PostgreSQL, Redis, MinIO, and Celery with cron jobs, rate limiting, semaphores, provider fallback, and Alembic migrations. Deployed on AWS EC2/RDS/S3 behind an IP-whitelisted Nginx proxy, with GitHub Actions CI/CD and Prometheus, Grafana, Langfuse, and CloudWatch observability.</p>
+            <div class="intern-gallery">
+              <div class="intern-thumb" onclick="openLightbox('assets/rimmit-team.jpg', 'Rimmit Dev Team — El Sheikh Zayed (On-site)')">
+                <img src="assets/rimmit-team.jpg" alt="Rimmit Dev Team">
+                <div class="intern-thumb-caption"><span>Dev Team</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+              <div class="intern-thumb" onclick="openLightbox('assets/rimmit-cert.jpg', 'Rimmit Certificate of Achievement — Artificial Intelligence Program')">
+                <img src="assets/rimmit-cert.jpg" alt="Rimmit Certificate of Achievement">
+                <div class="intern-thumb-caption"><span>Certificate</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+              <div class="intern-thumb" onclick="openLightbox('assets/rimmit-letter.jpg', 'Rimmit Certificate of Internship Completion (270 Hours)')">
+                <img src="assets/rimmit-letter.jpg" alt="Rimmit Completion Letter">
+                <div class="intern-thumb-caption"><span>Letter / Report</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>Celery</li><li>AWS</li><li>Langfuse</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date"><span>Aug — Sep 2025</span><small>On-site · New Cairo</small></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-body">
+            <div class="timeline-role"><h3>Summer Internship</h3><span class="company">Commvault</span></div>
+            <p>Rotated across the Technical Support and Customer Support teams, building foundations in IT and networking.</p>
+            <p>Studied backup types, deduplication, and disaster recovery, plus customer-success practice and enterprise data-protection solutions.</p>
+            <div class="intern-gallery">
+              <div class="intern-thumb" onclick="openLightbox('assets/commvault-training.jpg', 'Summer Training at Commvault — New Cairo Office')">
+                <img src="assets/commvault-training.jpg" alt="Seif at Commvault">
+                <div class="intern-thumb-caption"><span>Training Photo</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+              <div class="intern-thumb" onclick="openLightbox('assets/commvault-team.jpg', 'Commvault Vaulterns Team Cohort')">
+                <img src="assets/commvault-team.jpg" alt="Commvault Vaulterns Team">
+                <div class="intern-thumb-caption"><span>Vaulterns Team</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+              <div class="intern-thumb" onclick="openLightbox('assets/commvault-cert.jpg', 'Commvault Certificate of Completion (HR Director)')">
+                <img src="assets/commvault-cert.jpg" alt="Commvault Certificate">
+                <div class="intern-thumb-caption"><span>Certificate</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>Data Protection</li><li>Networking</li><li>Disaster Recovery</li><li>Customer Success</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline-item reveal">
+          <div class="timeline-date"><span>Aug — Sep 2024</span><small>On-site · Dokki</small></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-body">
+            <div class="timeline-role"><h3>Summer Internship</h3><span class="company">Agricultural Bank of Egypt</span></div>
+            <p>Completed a one-month rotation starting in Operations, with hands-on exposure to the bank's data center.</p>
+            <p>Joined the Voice Collaboration team: configured and registered Cisco phones on Call Manager, verified records via MAC addresses, and organized data with Active Directory.</p>
+            <div class="intern-gallery">
+              <div class="intern-thumb" onclick="openLightbox('assets/abe-first-day.jpg', 'Agricultural Bank of Egypt — First Day (On-site, Dokki)')">
+                <img src="assets/abe-first-day.jpg" alt="First Day at Agricultural Bank">
+                <div class="intern-thumb-caption"><span>First Day (On-site)</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+              <div class="intern-thumb" onclick="openLightbox('assets/abe-cert.jpg', 'شهادة تدريب البنك الزراعي المصري — صيف 2024')">
+                <img src="assets/abe-cert.jpg" alt="شهادة تدريب البنك الزراعي المصري">
+                <div class="intern-thumb-caption"><span>شهادة التدريب</span><span class="intern-thumb-zoom">🔍</span></div>
+              </div>
+            </div>
+            <ul class="tags">
+              <li>Cisco Call Manager</li><li>Active Directory</li><li>Data Center</li><li>IT Operations</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">04 — Toolkit</p>
+          <h2 class="reveal" data-delay="60">Full-stack for the<br><span class="grad">LLM era.</span></h2>
+        </div>
+        <p class="section-lead reveal" data-delay="120">From the model server to the dashboard: retrieval, orchestration, evaluation, deployment, and the observability that ties it together.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card span-4 reveal" data-spot>
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-brain"></use></svg> GenAI &amp; LLMs</h3>
+          <ul class="chips">
+            <li>LLMs</li><li>Transformers</li><li>NLP</li><li>Deep Learning</li><li>RNN · LSTM · GRU</li><li>Prompt Engineering</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-4 reveal" data-spot data-delay="60">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg> Retrieval &amp; RAG</h3>
+          <ul class="chips">
+            <li>Hybrid Search</li><li>Reranking</li><li>Multi-Query</li><li>Semantic Caching</li><li>Parent Chunking</li><li>Qdrant</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-4 reveal" data-spot data-delay="120">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> Agents &amp; Safety</h3>
+          <ul class="chips">
+            <li>LangGraph</li><li>LangChain</li><li>ReAct</li><li>Text-to-SQL</li><li>HITL</li><li>Guardrails</li><li>LLM-as-a-Judge</li><li>Injection Defense</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-6 reveal" data-spot>
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg> Backend &amp; Data</h3>
+          <ul class="chips">
+            <li>Python</li><li>FastAPI</li><li>Celery</li><li>Alembic</li><li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>MinIO</li><li>SQL</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-6 reveal" data-spot data-delay="60">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-cloud"></use></svg> Cloud &amp; DevOps</h3>
+          <ul class="chips">
+            <li>AWS EC2 · EKS · ECR</li><li>RDS · S3 · EBS</li><li>IAM / IRSA</li><li>Secrets Manager</li><li>Docker</li><li>Kubernetes</li><li>Nginx</li><li>GitHub Actions</li><li>ArgoCD</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-6 reveal" data-spot>
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg> Inference &amp; Serving</h3>
+          <ul class="chips">
+            <li>vLLM</li><li>PagedAttention</li><li>Continuous Batching</li><li>Tensor Parallelism</li><li>Prefix Caching</li><li>Quantization</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-6 reveal" data-spot data-delay="60">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg> MLOps &amp; Observability</h3>
+          <ul class="chips">
+            <li>MLflow</li><li>Prometheus</li><li>Grafana</li><li>Loki</li><li>Tempo</li><li>Langfuse</li><li>LangSmith</li><li>RAGAS</li><li>DeepEval</li>
+          </ul>
+        </article>
+
+        <article class="bento-card span-12 reveal" data-spot>
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg> Also fluent in</h3>
+          <ul class="chips">
+            <li>Git &amp; GitHub</li><li>Hugging Face</li><li>Streamlit</li><li>Power BI</li><li>Pandas</li><li>Scikit-learn</li><li>TensorFlow</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow reveal">05 — Education &amp; credentials</p>
+          <h2 class="reveal" data-delay="60">Foundations,<br><span class="grad">then momentum.</span></h2>
+        </div>
+        <p class="section-lead reveal" data-delay="120">Formal CS training in artificial intelligence, accelerated by national scholarships and a Huawei certification.</p>
+      </div>
+
+      <div class="edu-grid">
+        <article class="edu-card degree reveal" data-spot>
+          <div class="edu-top">
+            <span class="edu-label">Degree</span>
+            <span class="edu-time">Oct 2023 — Jun 2027</span>
+          </div>
+          <h3>Sadat Academy for Management Sciences</h3>
+          <p class="edu-role">B.Sc. Computer Science · Major: Artificial Intelligence</p>
+          <div class="edu-stats">
+            <div><strong>3.39</strong><span>CGPA</span></div>
+            <div><strong>Very good</strong><span>standing</span></div>
+            <div><strong>Final year</strong><span>2027</span></div>
+          </div>
+        </article>
+
+        <article class="edu-card cert reveal" data-spot data-delay="60">
+          <div class="edu-top">
+            <span class="edu-label">Certification</span>
+            <span class="edu-time">Aug 2025</span>
+          </div>
+          <div class="cert-badge">
+            <span class="cert-mark">HCIA</span>
+            <span class="cert-name">Huawei Certified ICT Associate</span>
+          </div>
+          <h3>Artificial Intelligence V4.0</h3>
+          <p class="edu-role">Score <strong>95%</strong> · Credential ID ICT20250816000557</p>
+        </article>
+
+        <article class="scholar-card reveal" data-spot data-delay="60">
+          <div class="scholar-head">
+            <span class="edu-label">Scholarship</span>
+            <span class="edu-time">Jul — Aug 2025 · Giza</span>
+          </div>
+          <h3>NTI AI Scholarship</h3>
+          <p>Deep learning and NLP in depth — RNN, LSTM, GRU, and Transformer architectures.</p>
+          <div class="intern-gallery" style="margin-top: 10px;">
+            <div class="intern-thumb" onclick="openLightbox('assets/nti-cert.jpg', 'NTI / Huawei Egyptian Talent Academy Track Certificate (Score: 95%)')">
+              <img src="assets/nti-cert.jpg" alt="NTI Huawei Certificate">
+              <div class="intern-thumb-caption"><span>Huawei Cert (95%)</span><span class="intern-thumb-zoom">🔍</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="scholar-card reveal" data-spot>
+          <div class="scholar-head">
+            <span class="edu-label">Scholarship</span>
+            <span class="edu-time">Oct 2024 — May 2025 · Hybrid</span>
+          </div>
+          <h3>DEPI Data Science Scholarship</h3>
+          <p>End-to-end data science: Pandas, Matplotlib, Seaborn, regression and classification models, and ML fundamentals.</p>
+          <div class="intern-gallery" style="margin-top: 10px;">
+            <div class="intern-thumb" onclick="openLightbox('assets/depi-cert.jpg', 'DEPI Certificate of Achievement: Data Scientist (MCIT)')">
+              <img src="assets/depi-cert.jpg" alt="DEPI Certificate">
+              <div class="intern-thumb-caption"><span>Certificate</span><span class="intern-thumb-zoom">🔍</span></div>
+            </div>
+            <div class="intern-thumb" onclick="openLightbox('assets/depi-team.jpg', 'DEPI Data Science Cohort Group')">
+              <img src="assets/depi-team.jpg" alt="DEPI Cohort">
+              <div class="intern-thumb-caption"><span>Cohort</span><span class="intern-thumb-zoom">🔍</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="scholar-card languages reveal" data-spot data-delay="60">
+          <div class="scholar-head">
+            <span class="edu-label">Languages</span>
+            <span class="edu-time">Cairo, Egypt</span>
+          </div>
+          <div class="lang-row"><span>Arabic</span><strong>Native</strong></div>
+          <div class="lang-row" style="margin-top: 12px;"><span>English</span><strong>Very Good</strong></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container contact-inner">
+      <p class="eyebrow reveal">06 — Contact</p>
+      <h2 class="contact-title reveal" data-delay="60">Let's build something<br><span class="grad">that holds up in production.</span></h2>
+      <p class="contact-lead reveal" data-delay="120">Open to AI engineering internships and junior roles — especially RAG, agents, and LLM infrastructure. Based in Cairo, working globally.</p>
+
+      <div class="contact-actions reveal" data-delay="180">
+        <a class="btn btn-primary btn-lg" href="mailto:seifmahmoud7199@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+          seifmahmoud7199@gmail.com
+        </a>
+        <button class="btn btn-ghost btn-lg copy-btn" id="copyEmail" type="button" data-email="seifmahmoud7199@gmail.com">
+          <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span id="copyLabel">Copy email</span>
+        </button>
+      </div>
+
+      <div class="social-grid reveal" data-delay="240">
+        <a href="https://www.linkedin.com/in/seif-mahmoud-107111374/" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
+          <span><strong>LinkedIn</strong><small>/in/seif-mahmoud</small></span>
+          <svg class="icon arrow" aria-hidden="true"><use href="#i-up-right"></use></svg>
+        </a>
+        <a href="https://github.com/SeifMahmoud63" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github"></use></svg>
+          <span><strong>GitHub</strong><small>@SeifMahmoud63</small></span>
+          <svg class="icon arrow" aria-hidden="true"><use href="#i-up-right"></use></svg>
+        </a>
+        <a href="tel:+201283940982">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span><strong>Phone</strong><small>+20 128 394 0982</small></span>
+          <svg class="icon arrow" aria-hidden="true"><use href="#i-up-right"></use></svg>
+        </a>
+      </div>
+
+      <p class="location reveal" data-delay="300"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Cairo, Egypt · GMT+2 · open to relocation</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>Designed &amp; built by <strong>Seif Mahmoud</strong> — <span id="year">2026</span></p>
+    <p class="footer-note">HTML · CSS · vanilla JS · no frameworks</p>
+    <a href="#top" class="to-top" aria-label="Back to top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+<script src="assets/main.js"></script>
+
+<!-- Lightbox Image Modal -->
+<div id="lightboxModal" class="lightbox-modal" onclick="closeLightbox(event)">
+  <div class="lightbox-content">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close image">✕</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Full view">
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+</div>
+
+</body>
+</html>
