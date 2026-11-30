@@ -58,7 +58,7 @@
     if (window.innerWidth > 820) closeMenu();
   });
 
-  var sectionIds = ["about", "work", "experience", "skills", "education", "contact"];
+  var sectionIds = ["about", "projects", "experience", "skills", "education", "contact"];
   var sectionEls = sectionIds
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
